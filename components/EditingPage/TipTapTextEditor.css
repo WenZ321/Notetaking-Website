@@ -30,20 +30,33 @@
   }
 }
 
-/* Plain for now, its look is still to be designed. It stays in the page
+/* A small torn note of yellow paper, tilted a little. It stays in the page
    while empty so screen readers announce it when words appear */
 .page-full-message {
   position: absolute;
   left: 50%;
   bottom: 16px;
-  transform: translateX(-50%);
+  transform: translateX(-50%) rotate(-1.5deg);
+  isolation: isolate;
   margin: 0;
-  padding: 6px 12px;
-  border-radius: 6px;
-  background: #222;
-  color: #fff;
-  font-size: 14px;
+  padding: 10px 16px 9px;
+  font: 20px/1 var(--font-hand);
+  color: var(--color-ink);
+  white-space: nowrap;
   pointer-events: none;
+  /* the shadow is cast by the torn paper behind the words, so it follows the tears */
+  filter: drop-shadow(0 6px 8px rgba(60, 40, 20, 0.24))
+    drop-shadow(0 1px 1px rgba(60, 40, 20, 0.2));
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-scrap-note) var(--texture-paper-grain) 0 0 / 256px;
+    background-blend-mode: multiply;
+    clip-path: var(--shape-torn-edge);
+  }
 
   &:empty {
     display: none;
