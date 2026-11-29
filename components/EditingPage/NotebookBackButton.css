@@ -11,8 +11,7 @@
   height: 0;
 }
 
-/* A round button at the interface's size, faint until it's pointed at or
-   reached with the keyboard */
+/* A paper disc at the interface's size, like the page arrows */
 .editing-page-back-button {
   position: absolute;
   top: var(--space-4);
@@ -24,20 +23,9 @@
   justify-content: center;
   width: var(--page-flip-button-size);
   height: var(--page-flip-button-size);
-  border-radius: var(--radius-full);
-  background: var(--color-surface);
-  color: var(--color-text);
-  box-shadow: var(--shadow-sm);
-  opacity: 0.5;
-  transition: opacity 160ms ease-out;
 
   > svg {
     width: 50%;
     height: 50%;
-  }
-
-  &:hover,
-  &:focus-visible {
-    opacity: 1;
   }
 }

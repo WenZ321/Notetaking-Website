@@ -76,6 +76,41 @@
   }
 }
 
+/* A small round disc of paper lying on the desk, for buttons that sit on
+   it. It lifts a little when pointed at and presses back down when clicked */
+.scrapbook-paper-disc {
+  border: none;
+  border-radius: var(--radius-full);
+  background: var(--color-paper) var(--texture-paper-grain) center / 256px;
+  background-blend-mode: multiply;
+  color: var(--color-ink);
+  box-shadow:
+    0 1px 1px rgba(60, 40, 20, 0.16),
+    0 3px 6px rgba(60, 40, 20, 0.14),
+    0 8px 16px -4px rgba(60, 40, 20, 0.2);
+  cursor: pointer;
+  transition:
+    translate 120ms ease-out,
+    box-shadow 120ms ease-out;
+
+  &:hover:not(:disabled) {
+    translate: 0 -1px;
+    box-shadow:
+      0 2px 2px rgba(60, 40, 20, 0.16),
+      0 6px 12px rgba(60, 40, 20, 0.16),
+      0 14px 22px -4px rgba(60, 40, 20, 0.22);
+  }
+
+  &:active:not(:disabled) {
+    translate: 0;
+    box-shadow: 0 1px 2px rgba(60, 40, 20, 0.2);
+  }
+}
+
+:root[data-reduced-motion="true"] .scrapbook-paper-disc {
+  transition: none;
+}
+
 /* A rough marker stroke behind text, to draw the eye */
 .scrapbook-marker {
   position: relative;

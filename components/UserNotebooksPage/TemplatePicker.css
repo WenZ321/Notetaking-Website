@@ -10,14 +10,10 @@
   background-color: var(--color-surface-muted);
   padding: 40px var(--space-5);
 
-  /* Kept above the 3D notebooks so they stay clickable, with a hover that shows on the grey band */
+  /* Kept above the 3D notebooks so they stay clickable */
   .page-flip-button {
     position: relative;
     z-index: 20;
-
-    &:hover:not(:disabled) {
-      background-color: var(--color-surface-hover);
-    }
   }
 }
 

@@ -17,7 +17,7 @@ export function PageFlipButton({
 }: PageFlipButtonProps) {
   return (
     <button
-      className="page-flip-button"
+      className="page-flip-button scrapbook-paper-disc"
       aria-label={label}
       disabled={disabled}
       onClick={onClick}

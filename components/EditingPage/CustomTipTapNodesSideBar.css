@@ -3,12 +3,12 @@
    scrolls either way, and the notebook and its arrows pass under it */
 .editing-page-nodes-sidebar {
   --sidebar-top: calc(var(--header-height) + var(--toolbar-height));
-  /* warm paper tones mixed from the desk, so the panel sits with the notebook */
-  --sidebar-paper: color-mix(in srgb, var(--color-table), white 55%);
-  --sidebar-tile-top: color-mix(in srgb, var(--color-table), white 80%);
-  --sidebar-tile-bottom: color-mix(in srgb, var(--color-table), white 30%);
-  --sidebar-tile-edge: color-mix(in srgb, var(--color-table), black 12%);
-  --sidebar-tile-edge-hover: color-mix(in srgb, var(--color-table), black 35%);
+  /* A sheet of paper on the desk, its tiles mixed from the same paper */
+  --sidebar-tile-top: white;
+  --sidebar-tile-bottom: color-mix(in srgb, var(--color-paper), var(--color-desk) 20%);
+  --sidebar-tile-edge: color-mix(in srgb, var(--color-paper), var(--color-ink) 16%);
+  --sidebar-tile-edge-hover: color-mix(in srgb, var(--color-paper), var(--color-ink) 32%);
+  --sidebar-shadow: rgba(60, 40, 20, 0.1);
 
   /* Drawn at the interface's size, which scales its own lengths too, so
      lengths from outside it are divided back down */
@@ -40,8 +40,15 @@
     -1 * (var(--editor-room) / var(--ui-scale) + var(--space-2))
   );
 
-  background: var(--sidebar-paper);
-  box-shadow: -2px 0 8px rgba(0, 0, 0, 0.08);
+  background: var(--band-background);
+  background-blend-mode: multiply;
+  /* zoom scales the grain too, so the tile shrinks back to match the band */
+  background-size: calc(var(--texture-tile-width) / var(--ui-scale)) auto;
+  /* the same soft, deep shadow as other paper lying on the desk */
+  box-shadow:
+    -1px 0 1px rgba(60, 40, 20, 0.14),
+    -4px 0 8px var(--sidebar-shadow),
+    -18px 0 34px -6px rgba(60, 40, 20, 0.22);
 
   /* Hidden, it slides off the window's right edge by its own width, which
      leaves its tab at the edge. The page stays where it is */
@@ -77,8 +84,11 @@
   padding: 0;
   border: none;
   border-radius: var(--radius-md) 0 0 var(--radius-md);
-  background: var(--sidebar-paper);
-  box-shadow: -2px 0 8px rgba(0, 0, 0, 0.08);
+  background: var(--band-background);
+  background-blend-mode: multiply;
+  background-size: calc(var(--texture-tile-width) / var(--ui-scale)) auto;
+  box-shadow: -3px 2px 6px rgba(60, 40, 20, 0.14);
+  color: var(--color-ink);
   cursor: pointer;
 
   > svg {
@@ -87,7 +97,7 @@
   }
 
   &:hover {
-    background: var(--sidebar-tile-bottom);
+    background-color: var(--sidebar-tile-bottom);
   }
 }
 
@@ -99,8 +109,8 @@
 
 .editing-page-nodes-sidebar-heading {
   margin: 0 0 var(--space-3);
-  font-size: var(--text-md);
-  font-weight: 600;
+  font: 26px/1 var(--font-hand);
+  color: var(--color-ink);
 }
 
 .editing-page-nodes-sidebar-tiles {
@@ -128,10 +138,11 @@
   );
   box-shadow:
     inset 0 1px 0 white,
-    inset 0 -2px 0 rgba(0, 0, 0, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.08),
-    0 4px 10px rgba(0, 0, 0, 0.07);
-  font-size: var(--text-md);
+    inset 0 -2px 0 rgba(60, 40, 20, 0.04),
+    0 1px 2px var(--sidebar-shadow),
+    0 4px 10px rgba(60, 40, 20, 0.08);
+  font: 18px/1.05 var(--font-hand);
+  color: var(--color-ink);
   text-align: center;
   cursor: pointer;
   transition:
@@ -151,9 +162,9 @@
     translate: 0 -1px;
     box-shadow:
       inset 0 1px 0 white,
-      inset 0 -2px 0 rgba(0, 0, 0, 0.04),
-      0 2px 4px rgba(0, 0, 0, 0.1),
-      0 8px 18px rgba(0, 0, 0, 0.09);
+      inset 0 -2px 0 rgba(60, 40, 20, 0.04),
+      0 2px 4px rgba(60, 40, 20, 0.12),
+      0 8px 18px var(--sidebar-shadow);
   }
 
   /* Pressed, it sinks back down onto the panel */
@@ -161,8 +172,8 @@
     translate: 0;
     box-shadow:
       inset 0 1px 0 white,
-      inset 0 -1px 0 rgba(0, 0, 0, 0.04),
-      0 1px 2px rgba(0, 0, 0, 0.08);
+      inset 0 -1px 0 rgba(60, 40, 20, 0.04),
+      0 1px 2px var(--sidebar-shadow);
   }
 }
 

@@ -27,7 +27,7 @@ export function NotebookBackButton({
     <div className="editing-page-back">
       <Link
         href={notebookHref}
-        className="editing-page-back-button"
+        className="editing-page-back-button scrapbook-paper-disc"
         aria-label="Back to notebook"
         onClick={handleClick}
       >
