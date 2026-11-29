@@ -463,7 +463,9 @@
 .notebook-page-frame {
   --paper-edge-width: 1px;
   box-shadow: 0 0 0 var(--paper-edge-width) var(--color-border-strong);
-  overflow: hidden;
+  /* clip, since the shrunk page still keeps its full height inside, and a
+     hidden box would scroll to follow the cursor down into it */
+  overflow: clip;
   width: calc(var(--notebook-page-width) * var(--notebook-scale));
   height: calc(var(--notebook-page-height) * var(--notebook-scale));
 }
